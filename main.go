@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"os"
 
-	tea "github.com/charmbracelet/bubbletea"
-	"github.com/maaslalani/confetty/confetti"
-	"github.com/maaslalani/confetty/fireworks"
+	tea "charm.land/bubbletea/v2"
+	"github.com/ghthor/confetty/confetti"
+	"github.com/ghthor/confetty/fireworks"
 )
 
 func main() {
@@ -17,8 +17,8 @@ func main() {
 	} else {
 		model = confetti.InitialModel()
 	}
-	p := tea.NewProgram(model, tea.WithAltScreen())
-	err = p.Start()
+	p := tea.NewProgram(model)
+	_, err = p.Run()
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)

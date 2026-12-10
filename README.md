@@ -1,5 +1,8 @@
 # Confetty
 
+This fork builds on Bubble Tea, Bubbles and Lip Gloss v2 (`charm.land/...`) and
+is imported as `github.com/ghthor/confetty`.
+
 Confetti (or fireworks) inside your terminal.
 
 <p align="center">
@@ -13,7 +16,7 @@ Confetti (or fireworks) inside your terminal.
 ### Installation
 
 ```bash
-go install github.com/maaslalani/confetty@latest
+go install github.com/ghthor/confetty@latest
 ```
 
 ### Preview

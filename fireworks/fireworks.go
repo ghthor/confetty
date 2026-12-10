@@ -1,16 +1,17 @@
 package fireworks
 
 import (
+	"image/color"
 	"math"
 	"math/rand"
 	"time"
 
-	"github.com/maaslalani/confetty/array"
-	"github.com/maaslalani/confetty/simulation"
+	"github.com/ghthor/confetty/array"
+	"github.com/ghthor/confetty/simulation"
 
-	tea "github.com/charmbracelet/bubbletea"
+	tea "charm.land/bubbletea/v2"
+	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/harmonica"
-	"github.com/charmbracelet/lipgloss"
 )
 
 const (
@@ -57,7 +58,7 @@ func SpawnShoot(width, height int) *simulation.Particle {
 	return &p
 }
 
-func SpawnExplosion(color lipgloss.Color, x, y float64, width, height int) []*simulation.Particle {
+func SpawnExplosion(color color.Color, x, y float64, width, height int) []*simulation.Particle {
 	v := float64(rand.Intn(10) + 20.0)
 	particles := []*simulation.Particle{}
 	for i := 0; i < numParticles; i++ {
@@ -92,7 +93,7 @@ func (m model) Init() tea.Cmd {
 // updates the particle physics every frame
 func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
-	case tea.KeyMsg:
+	case tea.KeyPressMsg:
 		switch msg.String() {
 		case "ctrl+c", "q":
 			return m, tea.Quit
@@ -117,6 +118,8 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 }
 
 // View displays all the particles on the screen
-func (m model) View() string {
-	return m.system.Render()
+func (m model) View() tea.View {
+	v := tea.NewView(m.system.Render())
+	v.AltScreen = true
+	return v
 }
